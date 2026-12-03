@@ -8,11 +8,7 @@ hosts run the same solver code. A command line discards the steps and prints the
 static website records them and replays them on the flat display of a control room, which
 can be paused, rewound and scrubbed. The website presents
 [Advent of Code 2025](https://adventofcode.com/2025) as a synoptic of twelve process units,
-one per day.
-
-It is the companion of [mf-aoc-2026](https://github.com/matteofiameni/mf-aoc-2026), one
-year behind on purpose: the same engine and player, drawn as an ISA-101 style HMI on a 2D
-canvas instead of a 3D scene.
+one per day, drawn as an ISA-101 style HMI on a 2D canvas.
 
 The goal is solvers whose execution can be inspected. Out of scope: benchmarking,
 downloading inputs, and distributing puzzle texts or personal inputs.
@@ -152,10 +148,10 @@ Dependencies point one way, from the hosts to the days to the engine:
 
 | Decision | Instead of | Reason | Accepted cost |
 | --- | --- | --- | --- |
-| Engine and player copied from mf-aoc-2026 | A shared package | Each year stays a self-contained repository | Fixes must be applied twice |
+| Engine and player kept in this repository | A shared package | The repository is self-contained | Code is not reused across projects |
 | Canvas 2D scenes | WebGL, or SVG per scene | Thousands of marks per frame with no dependency; redrawing everything keeps the cursor rule simple | Scenes redraw the whole panel on each frame |
 | SVG overview | A canvas | Twelve units with links, focus and text that scales with the window | None at this size |
-| ISA-101 palette | The night palette of 2026 | Grey for normal states makes the colored ones stand out, as on a control room display | Fewer colors for each scene to work with |
+| ISA-101 palette | A dark, saturated palette | Grey for normal states makes the colored ones stand out, as on a control room display | Fewer colors for each scene to work with |
 | Solvers are generators | Callbacks, or a second solver written for the animation | One implementation; the host decides whether to keep the steps | Generator overhead in every measured time |
 | State derived from a cursor | Animations advanced frame by frame | Play, rewind and seek share one path | Scenes precompute cumulative state when they start |
 
